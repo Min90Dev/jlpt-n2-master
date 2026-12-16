@@ -12,6 +12,17 @@ SHA-256: `717d2de5f9df5d7e916019d3813ec15a2f9625a048da265d1accc040067d4762`
 
 Get [apk/jlpt-n2.apk](apk/jlpt-n2.apk). Android 7.0+, no internet permission.
 
+## 웹 버전 · Web
+
+설치 없이 브라우저에서 바로 쓸 수 있어요: **https://min90dev.github.io/jlpt-n2-master/**
+
+- 아이폰: Safari로 열고 공유 버튼 → **홈 화면에 추가**하면 앱처럼 쓸 수 있어요.
+- 안드로이드: Chrome 메뉴 → **홈 화면에 추가** (또는 앱 설치).
+- 한 번 열고 나면 인터넷 없이도 돼요. 학습 기록은 그 브라우저 안에 저장되고, 앱과는 따로예요 (설정 → 백업 코드로 옮길 수 있어요).
+- 홈 화면 복습 위젯은 안드로이드 앱에만 있어요. 듣기는 브라우저의 일본어 음성을 써요.
+
+Use it in the browser with no install at the link above, and add it to the home screen to use it offline. The review widget is Android-only.
+
 ## 수록 내용 · Contents
 
 | 레벨 | 유닛 | 내용 |
@@ -43,6 +54,8 @@ All sentences and questions were written for this app and have **not been review
 ```
 content/            학습 콘텐츠 원본 (영역별 uNN.json), SPEC.md 규격, curriculum.json
 app/www/            웹앱 (index.html, css/app.css, js/app.js, js/data.js)
+docs/               GitHub Pages 웹 버전 (build/make_web.py 로 생성)
+apk/                설치용 APK
 app/src/            네이티브: WebView + JS 브리지 + 홈 위젯 (android.* 만 사용)
 app/res/            위젯 레이아웃·아이콘 등 리소스
 build/              Android SDK 없이 빌드하는 스크립트
@@ -54,6 +67,7 @@ Java 17+ 와 Python 3 (`cryptography`) 이 필요해요. Android SDK 없이 Mave
 
 ```
 python3 build/make_data.py   # content/*.json → app/www/js/data.js
+python3 build/make_web.py    # app/www → docs/ (웹 버전, Pillow 필요)
 bash build/build.sh          # → dist/jlpt-n2.apk (서명 키는 build/keys/ 에 처음 한 번 생성)
 ```
 
