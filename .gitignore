@@ -4,5 +4,6 @@ build/venv/
 build/out/
 dist/
 *.apk
+!apk/jlpt-n2.apk
 *.pem
 *.der

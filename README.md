@@ -6,9 +6,11 @@ An offline, all-in-one JLPT N2 study app for Android, written for Korean speaker
 
 ## 다운로드 · Download
 
-[Releases](../../releases) 에서 `jlpt-n2.apk` 를 받아 설치하세요. Android 7.0 이상, 인터넷 권한 없음.
+[apk/jlpt-n2.apk](apk/jlpt-n2.apk) 를 받아 설치하세요 (파일 화면에서 다운로드 버튼). Android 7.0 이상, 인터넷 권한 없음.
 
-Get `jlpt-n2.apk` from [Releases](../../releases). Android 7.0+, no internet permission.
+SHA-256: `717d2de5f9df5d7e916019d3813ec15a2f9625a048da265d1accc040067d4762`
+
+Get [apk/jlpt-n2.apk](apk/jlpt-n2.apk). Android 7.0+, no internet permission.
 
 ## 수록 내용 · Contents
 
