@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JLPT N2 마스터 - bridge test</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #eef2ff; color: #1e1b4b; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.note { margin: 0 0 12px; color: #4338ca; font-size: 13px; }
+  button { display: block; width: 100%; margin: 8px 0; padding: 12px; font-size: 15px;
+           border: 0; border-radius: 10px; background: #4f46e5; color: #fff; }
+  button.alt { background: #312e81; }
+  pre { background: #fff; border-radius: 10px; padding: 10px; white-space: pre-wrap;
+        word-break: break-all; font-size: 12px; min-height: 80px; }
+</style>
+</head>
+<body>
+<h1>JLPT N2 마스터 · 브리지 테스트</h1>
+<p class="note">Placeholder page. The real study app replaces app/www/.</p>
+
+<button onclick="t_save()">save / load (prefs "jlpt")</button>
+<button onclick="t_big()">save / load 1 MB JSON</button>
+<button onclick="t_tts()">TTS status</button>
+<button onclick="t_speak()">speak 日本語の文</button>
+<button onclick="t_seq()">speakSeq (conversation, onTtsDone)</button>
+<button class="alt" onclick="A.stopTts()">stopTts</button>
+<button class="alt" onclick="A.openTtsSettings()">openTtsSettings</button>
+<button class="alt" onclick="A.installTtsData()">installTtsData</button>
+<button onclick="t_pool()">write sample widget_pool + updateWidget</button>
+<button onclick="t_log()">takeWidgetLog</button>
+<button class="alt" onclick="t_clear()">clear widget_pool (fallback cards)</button>
+<pre id="out"></pre>
+
+<script>
+var A = window.Android || {
+  // desktop-browser stub so the page also runs outside the app
+  load: function (k) { return localStorage.getItem(k); },
+  save: function (k, v) { localStorage.setItem(k, v); },
+  remove: function (k) { localStorage.removeItem(k); },
+  ttsReady: function () { return false; }, ttsStatus: function () { return 'no_bridge'; },
+  speak: function () {}, speakSeq: function () { setTimeout(window.onTtsDone, 10); },
+  stopTts: function () {}, openTtsSettings: function () {}, installTtsData: function () {},
+  updateWidget: function () {}, takeWidgetLog: function () { return '[]'; },
+  appVersion: function () { return 'browser'; }
+};
+function log(s) { var o = document.getElementById('out'); o.textContent = s + '\n' + o.textContent; }
+log('bridge: ' + (window.Android ? 'yes' : 'no') + ', version ' + A.appVersion());
+
+window.onTtsDone = function () { log('onTtsDone()'); };
+window.onSpeakDone = function () { log('onSpeakDone()'); };
+window.onTtsStatus = function (s) { log('onTtsStatus(' + s + ')'); };
+window.onAndroidBack = function () { log('onAndroidBack -> false (app closes)'); return false; };
+window.onAndroidResume = function () { log('resumed'); };
+
+function t_save() {
+  var v = JSON.stringify({ t: Date.now(), msg: '안녕 こんにちは' });
+  A.save('test_key', v);
+  log('load(test_key) = ' + A.load('test_key'));
+}
+function t_big() {
+  var arr = [];
+  for (var i = 0; i < 20000; i++) arr.push({ id: 'v:' + i, f: '締め切り', b: '마감 마감 마감' });
+  var s = JSON.stringify(arr);
+  var t0 = Date.now(); A.save('big', s); var back = A.load('big');
+  log('big: ' + s.length + ' chars, roundtrip ok=' + (back === s) + ' in ' + (Date.now() - t0) + ' ms');
+  A.remove('big');
+}
+function t_tts() { log('ttsReady=' + A.ttsReady() + ' ttsStatus=' + A.ttsStatus()); }
+function t_speak() { A.speak('レポートの締め切りは金曜日です。', 0.9, 1.0); }
+function t_seq() {
+  A.speakSeq(JSON.stringify([
+    [1.15, 0.95, 'すみません、この近くに郵便局はありますか。'],
+    [0.85, 0.95, 'ええ、あの角を右に曲がるとすぐですよ。'],
+    [1.15, 0.95, 'ありがとうございます。']
+  ]));
+}
+function t_pool() {
+  var pool = [
+    { id: 'v:12:3', t: '단어', f: '締め切り', s: 'しめきり', b: '마감 · レポートの締め切りは金曜日です。' },
+    { id: 'g:3:1', t: '문법', f: '〜にもかかわらず', s: '명사/보통형 + にもかかわらず', b: '~에도 불구하고 · 雨にもかかわらず、試合は行われた。' },
+    { id: 'k:5:2', t: '한자', f: '績', s: 'セキ', b: '실적 적 · 成績・実績・業績' }
+  ];
+  A.save('widget_pool', JSON.stringify(pool));
+  A.updateWidget();
+  log('widget_pool written (' + pool.length + ' cards), updateWidget() called');
+}
+function t_log() { log('takeWidgetLog() = ' + A.takeWidgetLog()); }
+function t_clear() { A.remove('widget_pool'); A.updateWidget(); log('widget_pool cleared'); }
+</script>
+</body>
+</html>

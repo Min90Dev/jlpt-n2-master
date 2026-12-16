@@ -1,0 +1,8 @@
+build/keys/
+build/tools/
+build/venv/
+build/out/
+dist/
+*.apk
+*.pem
+*.der

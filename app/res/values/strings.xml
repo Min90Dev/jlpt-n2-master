@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JLPT N2 마스터</string>
+    <string name="widget_name">JLPT N2 복습</string>
+    <string name="widget_desc">오늘 배운 단어·문법·한자를 홈 화면에서 복습해요</string>
+</resources>
